@@ -1,0 +1,98 @@
+[
+  {
+    "slug": "electricista",
+    "nombre": "Electricista",
+    "titulo": "Modelo de presupuesto para electricista gratis (PDF y WhatsApp)",
+    "descripcion": "Generá presupuestos de electricidad en 30 segundos: tablero, térmicas, cableado y mano de obra con total automático, Alias/CVU y envío directo por WhatsApp.",
+    "tip": "Separar mano de obra de materiales te protege si suben los precios de cables o térmicas.",
+    "ejemplos": ["Revisión de tablero", "Cambio de térmica y disyuntor", "Cableado de tomas"]
+  },
+  {
+    "slug": "plomero",
+    "nombre": "Plomero",
+    "titulo": "Modelo de presupuesto para plomero gratis (PDF y WhatsApp)",
+    "descripcion": "Creá presupuestos de plomería y sanitarios listos para mandar por WhatsApp o descargar en PDF desde el celular. Gratis y offline.",
+    "tip": "Aclarar siempre si incluye o no repuestos evita malentendidos con el cliente.",
+    "ejemplos": ["Reparación de pérdida", "Cambio de flexible y llave de paso", "Destapación"]
+  },
+  {
+    "slug": "gasista",
+    "nombre": "Gasista",
+    "titulo": "Modelo de presupuesto para gasista gratis (PDF y WhatsApp)",
+    "descripcion": "Armá presupuestos profesionales de gas, estufas y pruebas de hermeticidad en segundos desde tu celular. Sin registro y 100% gratis.",
+    "tip": "Indicá cuántos días tiene validez el presupuesto y los términos de la garantía.",
+    "ejemplos": ["Revisión de estufa", "Limpieza de piloto", "Prueba de hermeticidad"]
+  },
+  {
+    "slug": "albanil",
+    "nombre": "Albañil",
+    "titulo": "Modelo de presupuesto para albañil gratis (PDF y WhatsApp)",
+    "descripcion": "Generá presupuestos de albañilería por m² o por etapa de obra. Enviá un PDF prolijo o resumen por WhatsApp en un clic.",
+    "tip": "Detallá qué incluye la mano de obra (ej. revoque, colocación, limpieza) y quién paga los materiales.",
+    "ejemplos": ["Revoque fino (m²)", "Colocación de cerámicos (m²)", "Refacción de baño"]
+  },
+  {
+    "slug": "pintor",
+    "nombre": "Pintor",
+    "titulo": "Modelo de presupuesto para pintor gratis (PDF y WhatsApp)",
+    "descripcion": "Creá presupuestos de pintura interior y exterior en segundos con cálculo automático por m², descuento opcional y Alias/CVU.",
+    "tip": "Aclarar cuántas manos de pintura y si incluye lijado/enduido ordena la expectativa del cliente.",
+    "ejemplos": ["Pintura látex interior (m²)", "Preparación de superficies", "Pintura exterior"]
+  },
+  {
+    "slug": "mecanico",
+    "nombre": "Mecánico",
+    "titulo": "Modelo de presupuesto para mecánico gratis (PDF y WhatsApp)",
+    "descripcion": "Enviá presupuestos de taller mecánico y service automotor claros y prolijos desde tu celular. Gratis, sin registro y offline.",
+    "tip": "Poné el Alias o CVU para que el cliente pueda transferir la seña de repuestos al instante.",
+    "ejemplos": ["Service de aceite y filtros", "Pastillas de freno", "Diagnóstico general"]
+  },
+  {
+    "slug": "herrero",
+    "nombre": "Herrero",
+    "titulo": "Modelo de presupuesto para herrero gratis (PDF y WhatsApp)",
+    "descripcion": "Armá presupuestos de rejas, portones y herrería de obra con seña, saldo contra entrega y PDF profesional.",
+    "tip": "Pedir una seña del 50% para iniciar la compra de hierro te evita poner plata de tu bolsillo.",
+    "ejemplos": ["Reja a medida con antióxido", "Portón corredizo", "Colocación en obra"]
+  },
+  {
+    "slug": "carpintero",
+    "nombre": "Carpintero",
+    "titulo": "Modelo de presupuesto para carpintero gratis (PDF y WhatsApp)",
+    "descripcion": "Generá presupuestos de muebles a medida, melamina y colocación. Enviá PDF profesional o mensaje listo para WhatsApp.",
+    "tip": "Incluir el plazo estimado en días hábiles desde la seña te da tranquilidad para trabajar.",
+    "ejemplos": ["Bajo mesada melamina 18mm", "Placard a medida", "Flete y colocación"]
+  },
+  {
+    "slug": "reposteria",
+    "nombre": "Repostería y Viandas",
+    "titulo": "Modelo de presupuesto para repostería y viandas gratis",
+    "descripcion": "Enviá presupuestos y notas de pedido para tortas, mesas dulces, cupcakes o viandas por WhatsApp o PDF en segundos.",
+    "tip": "Aclarar fecha de entrega y porcentaje de seña evita cancelaciones de último momento.",
+    "ejemplos": ["Torta personalizada (2 kg)", "Docena de cupcakes", "Pack de viandas semanales"]
+  },
+  {
+    "slug": "flete",
+    "nombre": "Fletes y Mudanzas",
+    "titulo": "Modelo de presupuesto para fletes y mudanzas gratis",
+    "descripcion": "Cotizá fletes, mudanzas y traslados rápido desde el celular con horas, peones y notas claras en PDF o WhatsApp.",
+    "tip": "Indicá si el precio incluye o no peajes, espera o escaleras.",
+    "ejemplos": ["Hora de flete base", "Peón de carga/descarga", "Traslado larga distancia"]
+  },
+  {
+    "slug": "jardineria",
+    "nombre": "Jardinería y Poda",
+    "titulo": "Modelo de presupuesto para jardinería y poda gratis",
+    "descripcion": "Creá presupuestos de corte de césped, desmalezado y poda con envío directo por WhatsApp y descarga en PDF.",
+    "tip": "Sumá si incluís el retiro de ramas o bolsas verdes para evitar dudas al finalizar.",
+    "ejemplos": ["Corte de césped", "Poda de cerco", "Limpieza de terreno"]
+  },
+  {
+    "slug": "tecnico-aires",
+    "nombre": "Aire Acondicionado",
+    "titulo": "Modelo de presupuesto para técnico de aires acondicionados",
+    "descripcion": "Presupuestá instalaciones de split, limpieza y recarga de gas desde tu celular con total automático y PDF prolijo.",
+    "tip": "Especificar qué incluye (metros de caño, soporte, ménsulas) protege tu ganancia.",
+    "ejemplos": ["Instalación split 3500 frigorías", "Limpieza y control de gas", "Desinstalación"]
+  }
+]

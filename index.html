@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PresuFlash — Presupuestos, Recibos y Pedidos en PDF y WhatsApp</title>
+  <meta name="description" content="Creá presupuestos, recibos de pago y notas de pedido profesionales gratis desde el celular. Funciona offline, en pesos o dólares, con Alias/CVU y listo para WhatsApp o PDF.">
+  <meta name="theme-color" content="#090d16">
+  <meta name="robots" content="index, follow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="stylesheet" href="styles.css?v=6">
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <a class="brand" href="./" aria-label="PresuFlash inicio">
+        <div class="brand-logo-wrap">
+          <img src="icon.svg" alt="" width="30" height="30">
+        </div>
+        <div>
+          <span class="brand-name">PresuFlash</span>
+          <span class="brand-sub">Estudio de presupuestos · Offline</span>
+        </div>
+      </a>
+      <nav class="topbar-actions" aria-label="Acciones principales">
+        <button id="btnInstall" class="btn btn-install hidden" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          Instalar
+        </button>
+        <button id="btnUiMode" class="btn btn-icon" type="button" title="Cambiar modo oscuro / claro" aria-label="Cambiar modo oscuro o claro">
+          <svg id="iconSun" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="iconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <span id="uiModeLabel" class="hide-xs">Oscuro</span>
+        </button>
+        <button id="btnHistory" class="btn btn-ghost-nav" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+          <span class="hide-xs">Historial</span>
+          <span id="historyCount" class="pill-count">0</span>
+        </button>
+        <a class="btn btn-ghost-nav" href="oficios/">Rubros</a>
+        <a class="btn btn-cta-nav" href="#estudio">Crear gratis</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero no-print">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="hero-orb orb-1" aria-hidden="true"></div>
+    <div class="hero-orb orb-2" aria-hidden="true"></div>
+    <div class="hero-orb orb-3" aria-hidden="true"></div>
+
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <div class="hero-badge">
+          <span class="pulse-dot"></span>
+          100% gratis · Sin registro · Funciona sin señal
+        </div>
+        <h1>Dejá de pasar precios por mensaje. Enviá presupuestos que <span>impresionan.</span></h1>
+        <p>En 30 segundos creás un <strong>PDF A4 con tu logo, Alias/CVU y total automático</strong> o lo mandás directo por WhatsApp desde el celular. Todo queda guardado solo en tu equipo.</p>
+        <div class="hero-actions">
+          <a class="btn btn-glow" href="#estudio">
+            Empezar ahora
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a class="btn btn-glass" href="#comparativa">Ver antes y después</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong>30s</strong><span>por presupuesto</span></div>
+          <div class="stat-sep"></div>
+          <div class="stat"><strong>12</strong><span>rubros precargados</span></div>
+          <div class="stat-sep"></div>
+          <div class="stat"><strong>$0</strong><span>para siempre</span></div>
+        </div>
+        <div id="ownerBar" class="owner-bar hidden">
+          <a id="proLink" class="btn btn-hero-pro hidden" target="_blank" rel="noopener noreferrer"></a>
+          <a id="supportLink" class="btn btn-glass hidden" target="_blank" rel="noopener noreferrer"></a>
+        </div>
+      </div>
+
+      <!-- TARJETA VISUAL FLOTANTE (preview decorativo animado) -->
+      <div class="hero-showcase" aria-hidden="true">
+        <div class="float-card fc-main">
+          <div class="fc-head">
+            <div>
+              <div class="fc-brand">⚡ ElectroBA</div>
+              <div class="fc-sub">Instalaciones eléctricas</div>
+            </div>
+            <span class="fc-tag">PRESUPUESTO</span>
+          </div>
+          <div class="fc-lines">
+            <div class="fc-row"><span>Tablero y térmica bipolar</span><strong>$48.000</strong></div>
+            <div class="fc-row"><span>Cableado de tomas (x2)</span><strong>$36.000</strong></div>
+            <div class="fc-row"><span>Diagnóstico y puesta a punto</span><strong>$25.000</strong></div>
+          </div>
+          <div class="fc-pay">
+            <span>Alias MP</span>
+            <code>electroba.mp</code>
+          </div>
+          <div class="fc-total">
+            <span>TOTAL</span>
+            <strong>$109.000</strong>
+          </div>
+        </div>
+        <div class="float-chip chip-top">✓ PDF A4 listo</div>
+        <div class="float-chip chip-bottom">● Enviado por WhatsApp</div>
+      </div>
+    </div>
+  </section>
+
+  <main id="estudio" class="container">
+    <section class="quick-bar no-print" aria-label="Ejemplos rápidos por rubro">
+      <div class="quick-head">
+        <span class="quick-label">Ejemplos en 1 clic</span>
+        <span class="quick-sub">Tocá tu rubro y editá los precios</span>
+      </div>
+      <div class="quick-chips">
+        <button type="button" class="chip" data-preset="electricista">⚡ Electricista</button>
+        <button type="button" class="chip" data-preset="plomero">🔧 Plomero</button>
+        <button type="button" class="chip" data-preset="albanil">🧱 Albañil</button>
+        <button type="button" class="chip" data-preset="pintor">🎨 Pintor</button>
+        <button type="button" class="chip" data-preset="mecanico">🚗 Mecánico</button>
+        <button type="button" class="chip" data-preset="reposteria">🎂 Repostería</button>
+        <a class="chip chip-more" href="oficios/">Ver los 12 →</a>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <!-- PANEL DE EDICIÓN -->
+      <section class="card editor no-print" aria-label="Formulario del documento">
+        <div class="segmented" role="tablist" aria-label="Tipo de documento">
+          <button type="button" class="seg-btn active" data-doc-type="PRESUPUESTO">Presupuesto</button>
+          <button type="button" class="seg-btn" data-doc-type="RECIBO DE PAGO">Recibo</button>
+          <button type="button" class="seg-btn" data-doc-type="NOTA DE PEDIDO">Pedido</button>
+        </div>
+
+        <div class="style-strip" aria-label="Apariencia del documento">
+          <div>
+            <span class="mini-label">Paleta del PDF</span>
+            <div class="swatches">
+              <button type="button" class="swatch active" data-theme="emerald" title="Esmeralda" style="--sw:#0f766e" aria-label="Color Esmeralda"></button>
+              <button type="button" class="swatch" data-theme="slate" title="Pizarra" style="--sw:#1e293b" aria-label="Color Pizarra"></button>
+              <button type="button" class="swatch" data-theme="navy" title="Azul Real" style="--sw:#2563eb" aria-label="Color Azul Real"></button>
+              <button type="button" class="swatch" data-theme="terracotta" title="Terracota" style="--sw:#ea580c" aria-label="Color Terracota"></button>
+            </div>
+          </div>
+          <div>
+            <span class="mini-label">Estilo de hoja</span>
+            <div class="layout-toggle">
+              <button type="button" class="lay-btn active" data-layout="modern">Moderno</button>
+              <button type="button" class="lay-btn" data-layout="classic">Clásico</button>
+            </div>
+          </div>
+        </div>
+
+        <details class="accordion" open>
+          <summary><span class="step-dot">1</span> Tus datos (se guardan solos)</summary>
+          <div class="grid-2">
+            <label class="field">
+              <span>Tu nombre o negocio</span>
+              <input id="bizName" type="text" placeholder="Ej: Electricidad Gómez">
+            </label>
+            <label class="field">
+              <span>Rubro o especialidad</span>
+              <input id="bizRole" type="text" placeholder="Ej: Instalaciones y reparaciones">
+            </label>
+            <label class="field">
+              <span>WhatsApp / Teléfono</span>
+              <input id="bizPhone" type="tel" placeholder="Ej: +54 9 11 1234-5678">
+            </label>
+            <label class="field">
+              <span>Ciudad / Dirección (opcional)</span>
+              <input id="bizAddress" type="text" placeholder="Ej: Buenos Aires, Argentina">
+            </label>
+          </div>
+          <label class="field">
+            <span>Datos de cobro (Alias / CVU / CBU / Mercado Pago)</span>
+            <input id="bizPayment" type="text" placeholder="Ej: Alias: tu.alias.mp — Titular: Juan Gómez">
+          </label>
+          <div class="logo-row">
+            <label class="btn btn-outline btn-sm file-label">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+              Subir logo
+              <input id="logoInput" type="file" accept="image/*">
+            </label>
+            <button id="btnClearLogo" class="btn btn-ghost btn-sm hidden" type="button">Quitar logo</button>
+            <span class="hint">Opcional · guardado en tu equipo.</span>
+          </div>
+        </details>
+
+        <details class="accordion" open>
+          <summary><span class="step-dot">2</span> Cliente y comprobante</summary>
+          <div class="grid-2">
+            <label class="field">
+              <span>Cliente</span>
+              <input id="clientName" type="text" placeholder="Ej: María López">
+            </label>
+            <label class="field">
+              <span>WhatsApp del cliente (opcional)</span>
+              <input id="clientPhone" type="tel" placeholder="Ej: 5491112345678">
+            </label>
+            <label class="field">
+              <span>N° de documento</span>
+              <input id="docNumber" type="text" placeholder="0001">
+            </label>
+            <label class="field">
+              <span>Fecha</span>
+              <input id="docDate" type="date">
+            </label>
+            <label class="field">
+              <span>Validez (días)</span>
+              <input id="validDays" type="number" min="0" max="365" value="15">
+            </label>
+            <label class="field">
+              <span>Moneda</span>
+              <select id="currency">
+                <option value="ARS">ARS ($)</option>
+                <option value="USD">USD (US$)</option>
+                <option value="EUR">EUR (€)</option>
+                <option value="CLP">CLP ($)</option>
+                <option value="UYU">UYU ($U)</option>
+                <option value="MXN">MXN ($)</option>
+                <option value="COP">COP ($)</option>
+              </select>
+            </label>
+          </div>
+        </details>
+
+        <details class="accordion" open>
+          <summary><span class="step-dot">3</span> Ítems y precios</summary>
+          <div id="itemsContainer" class="items-list"></div>
+          <button id="btnAddItem" class="btn btn-add-item btn-block" type="button">+ Agregar ítem</button>
+
+          <div class="grid-2 totals-inputs">
+            <label class="field">
+              <span>Descuento (%)</span>
+              <input id="discountPct" type="number" min="0" max="100" step="0.5" value="0">
+            </label>
+            <label class="field">
+              <span>Impuesto / IVA (%)</span>
+              <input id="taxPct" type="number" min="0" max="100" step="0.5" value="0">
+            </label>
+          </div>
+        </details>
+
+        <details class="accordion">
+          <summary><span class="step-dot">4</span> Notas y condiciones</summary>
+          <label class="field">
+            <span>Observaciones (aparece al pie)</span>
+            <textarea id="notes" rows="3" placeholder="Ej: Seña del 50% para reservar materiales. Garantía de 3 meses por mano de obra."></textarea>
+          </label>
+          <div class="toggle-row">
+            <label class="checkbox">
+              <input id="hideWatermark" type="checkbox">
+              <span>Ocultar firma "Generado con PresuFlash" en el PDF</span>
+            </label>
+          </div>
+        </details>
+
+        <div class="live-total-box">
+          <div>
+            <span class="lt-label">Total del documento</span>
+            <span class="lt-sub">Actualizado en vivo</span>
+          </div>
+          <strong id="editorTotal" class="mono">$0</strong>
+        </div>
+
+        <div class="action-stack">
+          <button id="btnDownloadPdf" class="btn btn-primary btn-lg" type="button">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            Descargar PDF
+          </button>
+          <button id="btnWhatsApp" class="btn btn-wa btn-lg" type="button">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            Enviar por WhatsApp
+          </button>
+          <div class="action-row-4">
+            <button id="btnPrint" class="btn btn-outline btn-sm" type="button">Imprimir</button>
+            <button id="btnSaveHistory" class="btn btn-outline btn-sm" type="button">Guardar</button>
+            <button id="btnCopyText" class="btn btn-outline btn-sm" type="button">Copiar</button>
+            <button id="btnNewDoc" class="btn btn-ghost btn-sm" type="button">Nuevo</button>
+          </div>
+        </div>
+        <p id="statusMsg" class="status-msg sr-only" role="status" aria-live="polite"></p>
+      </section>
+
+      <!-- MESA DE DISEÑO / VISTA PREVIA A4 -->
+      <section class="preview-wrap" aria-label="Vista previa del documento">
+        <div class="studio-desk">
+          <div class="desk-bar no-print">
+            <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="desk-title">Vista previa en vivo · Hoja A4</span>
+            <span class="preview-dot">Lista para PDF</span>
+          </div>
+
+          <div class="paper-stage">
+            <article id="sheet" class="sheet theme-emerald layout-modern">
+              <div class="sheet-accent-bar"></div>
+              <div class="sheet-header">
+                <div class="sheet-biz">
+                  <img id="pvLogo" class="pv-logo hidden" alt="Logo del negocio">
+                  <div>
+                    <h2 id="pvBizName">Tu Negocio</h2>
+                    <p id="pvBizRole" class="pv-role"></p>
+                    <p id="pvBizContact" class="pv-meta"></p>
+                  </div>
+                </div>
+                <div class="sheet-doc">
+                  <span id="pvDocType" class="pv-badge">PRESUPUESTO</span>
+                  <p class="pv-number mono">N° <strong id="pvDocNumber">0001</strong></p>
+                  <p class="pv-meta">Fecha: <span id="pvDocDate"></span></p>
+                  <p id="pvValidWrap" class="pv-meta">Válido hasta: <span id="pvValidDate"></span></p>
+                </div>
+              </div>
+
+              <div class="sheet-body">
+                <div class="sheet-client">
+                  <div>
+                    <span class="pv-label">Preparado para</span>
+                    <p id="pvClientName" class="pv-client-name">Consumidor Final</p>
+                  </div>
+                  <div id="pvClientPhoneWrap" class="hidden">
+                    <span class="pv-label">Contacto</span>
+                    <p id="pvClientPhone" class="pv-client-phone"></p>
+                  </div>
+                  <div id="pvStamp" class="pv-stamp hidden">PAGADO</div>
+                </div>
+
+                <table class="pv-table">
+                  <thead>
+                    <tr>
+                      <th>Descripción</th>
+                      <th class="num">Cant.</th>
+                      <th class="num">Unit.</th>
+                      <th class="num">Subtotal</th>
+                    </tr>
+                  </thead>
+                  <tbody id="pvItemsBody"></tbody>
+                </table>
+
+                <div class="pv-summary">
+                  <div class="pv-notes-box">
+                    <div id="pvPaymentBox" class="pv-payment hidden">
+                      <span class="pv-label">Datos para pago</span>
+                      <p id="pvPayment"></p>
+                    </div>
+                    <div id="pvNotesBox" class="pv-notes hidden">
+                      <span class="pv-label">Notas / Condiciones</span>
+                      <p id="pvNotes"></p>
+                    </div>
+                  </div>
+                  <div class="pv-totals">
+                    <div class="pv-total-row">
+                      <span>Subtotal</span>
+                      <span id="pvSubtotal" class="mono">$0</span>
+                    </div>
+                    <div id="pvDiscountRow" class="pv-total-row hidden">
+                      <span>Descuento (<span id="pvDiscountPct">0</span>%)</span>
+                      <span id="pvDiscountAmt" class="mono">-$0</span>
+                    </div>
+                    <div id="pvTaxRow" class="pv-total-row hidden">
+                      <span>Impuesto (<span id="pvTaxPct">0</span>%)</span>
+                      <span id="pvTaxAmt" class="mono">$0</span>
+                    </div>
+                    <div class="pv-total-row pv-grand">
+                      <span>TOTAL</span>
+                      <span id="pvTotal" class="mono">$0</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <footer id="pvWatermark" class="pv-footer">
+                Generado con <strong>PresuFlash</strong>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ANTES VS DESPUÉS -->
+    <section id="comparativa" class="compare-section no-print">
+      <div class="section-head">
+        <span class="section-kicker">La diferencia se nota al instante</span>
+        <h2>Mismo precio, mucha más confianza</h2>
+        <p>Un presupuesto prolijo te diferencia de la competencia y ayuda a cerrar trabajos sin regateos.</p>
+      </div>
+      <div class="compare-grid">
+        <div class="compare-card compare-bad">
+          <span class="cmp-pill bad">Antes · Texto suelto</span>
+          <div class="fake-wa-bubble">
+            hola che mira te paso maso<br>
+            termica y disyuntor 48 lucas<br>
+            cables y tomas 36<br>
+            revision 25<br>
+            total 109 mil avisame gracias
+            <span class="wa-time">14:22</span>
+          </div>
+          <p class="cmp-note">Desordenado, sin validez, sin Alias claro ni respaldo formal.</p>
+        </div>
+        <div class="compare-card compare-good">
+          <span class="cmp-pill good">Después · PresuFlash</span>
+          <div class="mini-pdf">
+            <div class="mini-pdf-top">
+              <strong>ElectroBA</strong>
+              <span>PRESUPUESTO #0001</span>
+            </div>
+            <div class="mini-pdf-row"><span>Térmica y disyuntor</span><b>$48.000</b></div>
+            <div class="mini-pdf-row"><span>Cableado y tomas</span><b>$36.000</b></div>
+            <div class="mini-pdf-row"><span>Revisión general</span><b>$25.000</b></div>
+            <div class="mini-pdf-total"><span>Alias: electroba.mp</span><strong>$109.000</strong></div>
+          </div>
+          <p class="cmp-note">Prolijo, con fecha de validez, Alias/CVU destacado y listo en PDF o WhatsApp.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 PASOS -->
+    <section class="steps-section no-print">
+      <div class="section-head">
+        <span class="section-kicker">Así de simple</span>
+        <h2>Listo en tres pasos</h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-num">01</div>
+          <h3>Cargá o elegí un rubro</h3>
+          <p>Usá uno de los 12 modelos precargados o escribí tus propios ítems. Tus datos quedan guardados para la próxima.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-num">02</div>
+          <h3>Elegí color y estilo</h3>
+          <p>Combiná entre 4 paletas profesionales y 2 formatos de hoja A4. Sumá tu logo y Alias / CVU en segundos.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-num">03</div>
+          <h3>Descargá o mandá</h3>
+          <p>Guardá el PDF listo para imprimir o tocá el botón verde para enviarlo armado por WhatsApp.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BANNER FINAL RUBROS -->
+    <section class="cta-banner no-print">
+      <div>
+        <span class="cta-kicker">12 plantillas gratuitas</span>
+        <h2>¿Tu oficio ya tiene ejemplo precargado?</h2>
+        <p>Electricista, plomero, gasista, albañil, pintor, mecánico, herrero, carpintero, repostería, fletes, jardinería y aires acondicionados.</p>
+      </div>
+      <a class="btn btn-glow" href="oficios/">
+        Explorar todos los rubros
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <p><strong>PresuFlash</strong> funciona 100% en tu navegador. Tus clientes y presupuestos no se envían a ningún servidor.</p>
+    <div class="footer-links">
+      <button id="btnExportBackup" class="link-btn" type="button">Descargar respaldo (.json)</button>
+      <label class="link-btn file-inline">
+        Restaurar respaldo
+        <input id="importBackupInput" type="file" accept="application/json">
+      </label>
+      <a href="oficios/">Plantillas por rubro</a>
+    </div>
+  </footer>
+
+  <!-- TOAST FLOTANTE -->
+  <div id="toast" class="toast hidden no-print" aria-live="polite"></div>
+
+  <!-- MODAL HISTORIAL -->
+  <div id="historyModal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="historyTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="historyTitle">Documentos guardados</h3>
+        <button id="btnCloseHistory" class="btn btn-ghost btn-sm" type="button">Cerrar</button>
+      </div>
+      <div id="historyList" class="history-list"></div>
+    </div>
+  </div>
+
+  <script src="config.js?v=7"></script>
+  <script src="pdf-export.js?v=7"></script>
+  <script src="app.js?v=7"></script>
+</body>
+</html>
